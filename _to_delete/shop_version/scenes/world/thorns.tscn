@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thorns.gd" id="1_u55o8"]
+
+[node name="Thorns" type="Node2D" unique_id=1029566926]
+script = ExtResource("1_u55o8")
+
+[node name="LeftInk" type="Polygon2D" parent="." unique_id=1143297680]
+color = Color(0.047058824, 0.023529412, 0.1254902, 1)
+polygon = PackedVector2Array(22, -19, 140, 0, 22, 19)
+
+[node name="LeftEdge" type="Line2D" parent="." unique_id=1906186951]
+points = PackedVector2Array(22, -19, 140, 0, 22, 19)
+closed = true
+width = 2.4
+default_color = Color(1, 0.3529412, 0.49019608, 1)
+joint_mode = 2
+antialiased = true
+
+[node name="RightInk" type="Polygon2D" parent="." unique_id=321453423]
+color = Color(0.047058824, 0.023529412, 0.1254902, 1)
+polygon = PackedVector2Array(378, -19, 260, 0, 378, 19)
+
+[node name="RightEdge" type="Line2D" parent="." unique_id=341449346]
+points = PackedVector2Array(378, -19, 260, 0, 378, 19)
+closed = true
+width = 2.4
+default_color = Color(1, 0.3529412, 0.49019608, 1)
+joint_mode = 2
+antialiased = true

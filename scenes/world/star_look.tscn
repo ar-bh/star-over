@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/star_look.gd" id="1_fnrpe"]
+[ext_resource type="Shader" path="res://art/tint.gdshader" id="2_18ioo"]
+[ext_resource type="SpriteFrames" path="res://art/star/star.tres" id="3_jwfnu"]
+[ext_resource type="Texture2D" path="res://art/hats/party.png" id="4_s5iqv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cf0xv"]
+resource_local_to_scene = true
+shader = ExtResource("2_18ioo")
+shader_parameter/tint = null
+shader_parameter/amount = null
+
+[node name="Look" type="Node2D" unique_id=359050356]
+script = ExtResource("1_fnrpe")
+
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=769007061]
+material = SubResource("ShaderMaterial_cf0xv")
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("3_jwfnu")
+animation = &"idle"
+
+[node name="Hat" type="Sprite2D" parent="." unique_id=428189115]
+position = Vector2(0, -31)
+scale = Vector2(0.344, 0.344)
+texture = ExtResource("4_s5iqv")
+offset = Vector2(0, -20)

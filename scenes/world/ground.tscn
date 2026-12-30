@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/world/floor.png" id="1_mpx6x"]
+
+[node name="Ground" type="Node2D" unique_id=83871275]
+
+[node name="Fill" type="ColorRect" parent="." unique_id=1086427276]
+offset_left = -800.0
+offset_top = 200.0
+offset_right = 1200.0
+offset_bottom = 1700.0
+mouse_filter = 2
+color = Color(0.22745098, 0.1254902, 0.40784314, 1)
+
+[node name="Top" type="Sprite2D" parent="." unique_id=250847680]
+position = Vector2(-360, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_mpx6x")
+centered = false

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/world/wall_left.png" id="1_61s7l"]
+[ext_resource type="Texture2D" path="res://art/world/wall_right.png" id="2_f43ci"]
+
+[node name="Walls" type="Node2D" unique_id=992094584]
+
+[node name="Left" type="Sprite2D" parent="." unique_id=1820179253]
+texture_repeat = 2
+position = Vector2(-334, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_61s7l")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 736, 7200)
+
+[node name="Right" type="Sprite2D" parent="." unique_id=923855528]
+texture_repeat = 2
+position = Vector2(366, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_f43ci")
+centered = false
+region_enabled = true
+region_rect = Rect2(8, 0, 736, 7200)

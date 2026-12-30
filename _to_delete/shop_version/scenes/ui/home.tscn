@@ -1,0 +1,348 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_ghw80"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="2_7g32y"]
+[ext_resource type="Texture2D" path="res://art/ui/logo.png" id="3_wic55"]
+[ext_resource type="FontFile" path="res://fonts/caveat_brush.ttf" id="4_6gsjl"]
+[ext_resource type="Texture2D" path="res://art/ui/hand.svg" id="5_ucrg0"]
+[ext_resource type="Texture2D" path="res://art/ui/gear.svg" id="6_30ftl"]
+[ext_resource type="Texture2D" path="res://art/ui/down.svg" id="7_xuj3y"]
+[ext_resource type="PackedScene" path="res://scenes/ui/alert.tscn" id="8_5tjko"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vixch"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+bg_color = Color(0.22745098, 0.1254902, 0.40784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 21
+corner_radius_top_right = 21
+corner_radius_bottom_right = 21
+corner_radius_bottom_left = 21
+corner_detail = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_haxvf"]
+font = ExtResource("4_6gsjl")
+font_size = 23
+font_color = Color(1, 0.9647059, 0.8117647, 1)
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+
+[sub_resource type="Animation" id="Animation_5jry6"]
+length = 2.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:position:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.3, 2.6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [90.0, 83.0, 90.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.3, 2.6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [-0.08726646259971647, -0.061086523819801536, -0.08726646259971647]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sy1ay"]
+_data = {
+&"bob": SubResource("Animation_5jry6")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_0v0hc"]
+font = ExtResource("4_6gsjl")
+font_size = 25
+font_color = Color(1, 0.9647059, 0.8117647, 1)
+outline_size = 8
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+
+[sub_resource type="Animation" id="Animation_c05em"]
+length = 1.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hand:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.38, 1.24, 1.9),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [-14.0, 4.0, 56.0, 56.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hand:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.38, 1.24, 1.52, 1.9),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ejanf"]
+_data = {
+&"drag": SubResource("Animation_c05em")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cdd3q"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.56078434, 0.47843137, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_detail = 12
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qq3eo"]
+
+[sub_resource type="Animation" id="Animation_our5a"]
+length = 1.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Content/Row/Left:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7, 1.4),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 6.0, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Content/Row/Right:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7, 1.4),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 6.0, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b3t6f"]
+_data = {
+&"nod": SubResource("Animation_our5a")
+}
+
+[node name="Home" type="Control" unique_id=868817316]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_ghw80")
+
+[node name="Safe" type="Control" parent="." unique_id=466298621]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_7g32y")
+
+[node name="Column" type="Control" parent="Safe" unique_id=1875190044]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = 200.0
+mouse_filter = 2
+
+[node name="Title" type="Control" parent="Safe/Column" unique_id=871971321]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_top = 0.1
+anchor_right = 1.0
+anchor_bottom = 0.1
+mouse_filter = 2
+
+[node name="Logo" type="Control" parent="Safe/Column/Title" unique_id=1924116354]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 90.0
+offset_bottom = 90.0
+rotation = -0.08726646
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Safe/Column/Title/Logo" unique_id=455607278]
+layout_mode = 0
+offset_left = -180.0
+offset_top = -112.0
+offset_right = 180.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("3_wic55")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BestPill" type="PanelContainer" parent="Safe/Column/Title" unique_id=1736498103]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 226.0
+offset_right = 70.0
+offset_bottom = 268.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Pill"
+theme_override_styles/panel = SubResource("StyleBoxFlat_vixch")
+
+[node name="Best" type="Label" parent="Safe/Column/Title/BestPill" unique_id=87750542]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Best 0 m"
+label_settings = SubResource("LabelSettings_haxvf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bob" type="AnimationPlayer" parent="Safe/Column/Title" unique_id=383934485]
+libraries/ = SubResource("AnimationLibrary_sy1ay")
+autoplay = &"bob"
+
+[node name="Guide" type="Control" parent="Safe/Column" unique_id=1477676705]
+anchors_preset = 0
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 0.7
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Safe/Column/Guide" unique_id=784702914]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 174.0
+offset_bottom = 91.0
+text = "Drag back,
+let go!"
+label_settings = SubResource("LabelSettings_0v0hc")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Hand" type="TextureRect" parent="Safe/Column/Guide" unique_id=245227869]
+layout_mode = 0
+offset_left = 204.0
+offset_right = 258.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("5_ucrg0")
+
+[node name="Drag" type="AnimationPlayer" parent="Safe/Column/Guide" unique_id=1479963581]
+libraries/ = SubResource("AnimationLibrary_ejanf")
+autoplay = &"drag"
+
+[node name="Settings" type="Button" parent="Safe/Column" unique_id=443511114]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = 62.0
+theme_type_variation = &"SquareButton"
+icon = ExtResource("6_30ftl")
+icon_alignment = 1
+
+[node name="Bottom" type="Control" parent="." unique_id=2010162561]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ShopSign" type="Button" parent="Bottom" unique_id=1540124671]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_bottom = 2.0
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_cdd3q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cdd3q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cdd3q")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cdd3q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qq3eo")
+
+[node name="Content" type="CenterContainer" parent="Bottom/ShopSign" unique_id=2111691662]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = -6.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Bottom/ShopSign/Content" unique_id=1195029769]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Left" type="TextureRect" parent="Bottom/ShopSign/Content/Row" unique_id=1439979742]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_xuj3y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Bottom/ShopSign/Content/Row" unique_id=691813338]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Scroll down for the shop"
+
+[node name="Right" type="TextureRect" parent="Bottom/ShopSign/Content/Row" unique_id=1868502813]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_xuj3y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Alert" parent="Bottom/ShopSign" unique_id=1480614909 instance=ExtResource("8_5tjko")]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_top = -10.0
+offset_right = -14.0
+offset_bottom = 20.0
+
+[node name="Nod" type="AnimationPlayer" parent="Bottom/ShopSign" unique_id=685982801]
+libraries/ = SubResource("AnimationLibrary_b3t6f")
+autoplay = &"nod"

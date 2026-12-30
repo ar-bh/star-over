@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_s1fsl"]
+[ext_resource type="Script" path="res://scripts/ui/coin_chip.gd" id="2_omsqd"]
+[ext_resource type="Texture2D" path="res://art/lanterns/paper_gold_0.png" id="3_7npyv"]
+
+[node name="Coins" type="PanelContainer" unique_id=1776693379]
+custom_minimum_size = Vector2(0, 46)
+mouse_filter = 2
+theme = ExtResource("1_s1fsl")
+theme_type_variation = &"Pill"
+script = ExtResource("2_omsqd")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=1548939718]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Picture" type="TextureRect" parent="Row" unique_id=1393437925]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_7npyv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="Row" unique_id=1080586152]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(1, 0.8745098, 0.43137255, 1)
+text = "0"

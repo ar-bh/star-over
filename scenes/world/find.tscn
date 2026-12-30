@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/find.gd" id="1_l6k13"]
+[ext_resource type="Material" path="res://art/world/glow_material.tres" id="2_t1hxd"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="3_02g5f"]
+[ext_resource type="Texture2D" path="res://art/world/bubble.png" id="4_mppuv"]
+[ext_resource type="Texture2D" path="res://art/items/hat_party.png" id="5_ethtb"]
+[ext_resource type="Texture2D" path="res://art/world/twinkle.png" id="6_b85h8"]
+
+[node name="Find" type="Node2D" unique_id=1501965040]
+script = ExtResource("1_l6k13")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=787285902]
+self_modulate = Color(0.56078434, 0.827451, 1, 0.5)
+z_index = -1
+material = ExtResource("2_t1hxd")
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_02g5f")
+
+[node name="Look" type="Node2D" parent="." unique_id=838212208]
+
+[node name="Bubble" type="Sprite2D" parent="Look" unique_id=140590335]
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("4_mppuv")
+
+[node name="Picture" type="Sprite2D" parent="Look" unique_id=1790294995]
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("5_ethtb")
+
+[node name="Twinkles" type="Node2D" parent="." unique_id=587718572]
+
+[node name="Twinkle1" type="Sprite2D" parent="Twinkles" unique_id=253873042]
+position = Vector2(39, 0)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_b85h8")
+
+[node name="Twinkle2" type="Sprite2D" parent="Twinkles" unique_id=1072234808]
+position = Vector2(-1.7047441e-06, 39)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_b85h8")
+
+[node name="Twinkle3" type="Sprite2D" parent="Twinkles" unique_id=1327723629]
+position = Vector2(-39, -3.4094883e-06)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_b85h8")
+
+[node name="Twinkle4" type="Sprite2D" parent="Twinkles" unique_id=1576604585]
+position = Vector2(4.6507034e-07, -39)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_b85h8")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/blot.gd" id="1_qnr6k"]
+[ext_resource type="SpriteFrames" path="res://art/blot/blot.tres" id="2_hsjjh"]
+[ext_resource type="SpriteFrames" path="res://art/faces/faces.tres" id="3_un47f"]
+
+[node name="Blot" type="Node2D" unique_id=336731707]
+script = ExtResource("1_qnr6k")
+
+[node name="Look" type="Node2D" parent="." unique_id=506495649]
+
+[node name="Body" type="AnimatedSprite2D" parent="Look" unique_id=1510826969]
+scale = Vector2(0.44, 0.44)
+sprite_frames = ExtResource("2_hsjjh")
+animation = &"calm"
+autoplay = "calm"
+
+[node name="Face" type="AnimatedSprite2D" parent="Look" unique_id=1032540967]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("3_un47f")
+animation = &"watch_2"

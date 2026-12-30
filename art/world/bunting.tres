@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/world/bunting_0.png" id="1_3htsf"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_1.png" id="2_tycby"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_2.png" id="3_mdgcr"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_3.png" id="4_84js6"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_4.png" id="5_hmx6w"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_5.png" id="6_do1vl"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_6.png" id="7_38mmr"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_7.png" id="8_3amv3"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_8.png" id="9_slu24"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_9.png" id="10_kpebe"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_10.png" id="11_e3t7m"]
+[ext_resource type="Texture2D" path="res://art/world/bunting_11.png" id="12_fh23y"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3htsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tycby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mdgcr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_84js6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hmx6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_do1vl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_38mmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3amv3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_slu24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kpebe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e3t7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fh23y")
+}],
+"loop": 1,
+"name": &"sway",
+"speed": 3.819718634205488
+}]

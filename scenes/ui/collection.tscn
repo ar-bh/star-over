@@ -1,0 +1,550 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_uexp3"]
+[ext_resource type="Script" path="res://scripts/ui/collection.gd" id="2_binww"]
+[ext_resource type="PackedScene" path="res://scenes/ui/collection_card.tscn" id="3_q5pvo"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="4_qikcx"]
+[ext_resource type="Texture2D" path="res://art/ui/up.svg" id="5_r8b4n"]
+[ext_resource type="Script" path="res://scripts/ui/collection_stage.gd" id="6_avq6y"]
+[ext_resource type="SpriteFrames" path="res://art/lanterns/paper.tres" id="7_hncw3"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="8_ammhh"]
+[ext_resource type="Script" path="res://scripts/trail.gd" id="9_v15q6"]
+[ext_resource type="PackedScene" path="res://scenes/world/star_look.tscn" id="10_x1yin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xk2fa"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.22745098, 0.1254902, 0.40784314, 1)
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpvfn"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.56078434, 0.47843137, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0dny"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_detail = 12
+
+[sub_resource type="Gradient" id="Gradient_5flc7"]
+colors = PackedColorArray(0.16470589, 0.101960786, 0.36862746, 1, 0.627451, 0.3137255, 0.56078434, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2hlv4"]
+gradient = SubResource("Gradient_5flc7")
+width = 8
+height = 512
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8s65d"]
+content_margin_left = 18.0
+content_margin_top = 2.0
+content_margin_right = 18.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.61960787, 0.76862746, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ehhm8"]
+content_margin_left = 18.0
+content_margin_top = 2.0
+content_margin_right = 18.0
+content_margin_bottom = 5.0
+bg_color = Color(0.56078434, 0.827451, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycl6j"]
+content_margin_left = 18.0
+content_margin_top = 2.0
+content_margin_right = 18.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.69803923, 0.47843137, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_827su"]
+content_margin_left = 18.0
+content_margin_top = 2.0
+content_margin_right = 18.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.8745098, 0.43137255, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 12
+
+[node name="Collection" type="Control" unique_id=140171814]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_uexp3")
+script = ExtResource("2_binww")
+card_scene = ExtResource("3_q5pvo")
+
+[node name="Back" type="Panel" parent="." unique_id=662494466]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xk2fa")
+
+[node name="Safe" type="Control" parent="." unique_id=1260149895]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_qikcx")
+
+[node name="Column" type="Control" parent="Safe" unique_id=7843834]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = 200.0
+mouse_filter = 2
+
+[node name="Body" type="VBoxContainer" parent="Safe/Column" unique_id=44810938]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="Safe/Column/Body" unique_id=1665240991]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lpvfn")
+
+[node name="Box" type="Control" parent="Safe/Column/Body/TopBar" unique_id=737720226]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Safe/Column/Body/TopBar/Box" unique_id=90706568]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 46.0
+theme_type_variation = &"SquareButton"
+icon = ExtResource("5_r8b4n")
+icon_alignment = 1
+
+[node name="Heading" type="Label" parent="Safe/Column/Body/TopBar/Box" unique_id=592371320]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Collection"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Safe/Column/Body/TopBar/Box" unique_id=1120331730]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "4/16"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TabBar" type="PanelContainer" parent="Safe/Column/Body" unique_id=1251874767]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x0dny")
+
+[node name="Tabs" type="HBoxContainer" parent="Safe/Column/Body/TabBar" unique_id=2131405352]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Hat" type="Button" parent="Safe/Column/Body/TabBar/Tabs" unique_id=858352551]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Tab"
+toggle_mode = true
+action_mode = 0
+text = "Hats"
+
+[node name="Trail" type="Button" parent="Safe/Column/Body/TabBar/Tabs" unique_id=212245256]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Tab"
+toggle_mode = true
+action_mode = 0
+text = "Trails"
+
+[node name="Boom" type="Button" parent="Safe/Column/Body/TabBar/Tabs" unique_id=128721820]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Tab"
+toggle_mode = true
+action_mode = 0
+text = "Bursts"
+
+[node name="Lamp" type="Button" parent="Safe/Column/Body/TabBar/Tabs" unique_id=1357559702]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Tab"
+toggle_mode = true
+action_mode = 0
+text = "Lanterns"
+
+[node name="List" type="ScrollContainer" parent="Safe/Column/Body" unique_id=1901498306]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+scroll_deadzone = 12
+
+[node name="Content" type="VBoxContainer" parent="Safe/Column/Body/List" unique_id=473237526]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Stage" type="Control" parent="Safe/Column/Body/List/Content" unique_id=381863061]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+script = ExtResource("6_avq6y")
+
+[node name="Sky" type="TextureRect" parent="Safe/Column/Body/List/Content/Stage" unique_id=137268659]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_2hlv4")
+expand_mode = 1
+
+[node name="Middle" type="Node2D" parent="Safe/Column/Body/List/Content/Stage" unique_id=1990808157]
+position = Vector2(200, 200)
+scale = Vector2(2, 2)
+
+[node name="Stars" type="Node2D" parent="Safe/Column/Body/List/Content/Stage/Middle" unique_id=1308277671]
+
+[node name="Dot1" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1400507181]
+offset_left = -66.95439
+offset_top = -17.401196
+offset_right = -64.95439
+offset_bottom = -15.401196
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.49977008)
+
+[node name="Dot2" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=353587518]
+offset_left = 15.339278
+offset_top = 61.069664
+offset_right = 17.33928
+offset_bottom = 63.069664
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.32313833)
+
+[node name="Dot3" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1940311214]
+offset_left = 56.05844
+offset_top = 72.48189
+offset_right = 58.05844
+offset_bottom = 74.48189
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.309911)
+
+[node name="Dot4" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1274963023]
+offset_left = 15.666901
+offset_top = -95.52276
+offset_right = 17.6669
+offset_bottom = -93.52276
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.41908872)
+
+[node name="Dot5" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1273177153]
+offset_left = -0.11495601
+offset_top = 28.22124
+offset_right = 1.885044
+offset_bottom = 30.22124
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.3001699)
+
+[node name="Dot6" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1370497108]
+offset_left = -88.43084
+offset_top = -75.188965
+offset_right = -86.43084
+offset_bottom = -73.188965
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.56060326)
+
+[node name="Dot7" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1623287842]
+offset_left = -95.0445
+offset_top = -23.521437
+offset_right = -93.0445
+offset_bottom = -21.521437
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.44668064)
+
+[node name="Dot8" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1563843248]
+offset_left = -40.455647
+offset_top = -105.026566
+offset_right = -38.455647
+offset_bottom = -103.026566
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.6114603)
+
+[node name="Dot9" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1847174833]
+offset_left = -99.915054
+offset_top = 10.93071
+offset_right = -97.915054
+offset_bottom = 12.93071
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.6810985)
+
+[node name="Dot10" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1143449953]
+offset_left = 30.301634
+offset_top = -37.371593
+offset_right = 32.301636
+offset_bottom = -35.371593
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.6160843)
+
+[node name="Dot11" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1875540507]
+offset_left = -26.65968
+offset_top = 6.081805
+offset_right = -24.65968
+offset_bottom = 8.081805
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.5733821)
+
+[node name="Dot12" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=640795388]
+offset_left = 55.730167
+offset_top = 45.260452
+offset_right = 57.730167
+offset_bottom = 47.260452
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.38599044)
+
+[node name="Dot13" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=888832118]
+offset_left = 90.54927
+offset_top = -40.808685
+offset_right = 92.54927
+offset_bottom = -38.808685
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.33639523)
+
+[node name="Dot14" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=402179566]
+offset_left = 58.042137
+offset_top = -89.3698
+offset_right = 60.042137
+offset_bottom = -87.3698
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.50714356)
+
+[node name="Dot15" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1181652207]
+offset_left = 36.691036
+offset_top = -15.379241
+offset_right = 38.691036
+offset_bottom = -13.379241
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.61598456)
+
+[node name="Dot16" type="ColorRect" parent="Safe/Column/Body/List/Content/Stage/Middle/Stars" unique_id=1001804602]
+offset_left = -57.004772
+offset_top = -87.16083
+offset_right = -55.004772
+offset_bottom = -85.16083
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8117647, 0.67088646)
+
+[node name="LeftLamp" type="AnimatedSprite2D" parent="Safe/Column/Body/List/Content/Stage/Middle" unique_id=738053698]
+position = Vector2(-70, -8)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("7_hncw3")
+animation = &"coral"
+autoplay = "coral"
+offset = Vector2(0, 5)
+
+[node name="Glow" type="Sprite2D" parent="Safe/Column/Body/List/Content/Stage/Middle/LeftLamp" unique_id=122628421]
+self_modulate = Color(1, 0.7607843, 0.3019608, 0.4)
+show_behind_parent = true
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_ammhh")
+
+[node name="RightLamp" type="AnimatedSprite2D" parent="Safe/Column/Body/List/Content/Stage/Middle" unique_id=1924896757]
+position = Vector2(70, -8)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("7_hncw3")
+animation = &"gold"
+autoplay = "gold"
+offset = Vector2(0, 5)
+
+[node name="Glow" type="Sprite2D" parent="Safe/Column/Body/List/Content/Stage/Middle/RightLamp" unique_id=1323057261]
+self_modulate = Color(1, 0.7607843, 0.3019608, 0.4)
+show_behind_parent = true
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_ammhh")
+
+[node name="Trail" type="Node2D" parent="Safe/Column/Body/List/Content/Stage/Middle" unique_id=35721870]
+script = ExtResource("9_v15q6")
+
+[node name="Burst" type="Node2D" parent="Safe/Column/Body/List/Content/Stage/Middle" unique_id=1169602638]
+
+[node name="Star" parent="Safe/Column/Body/List/Content/Stage/Middle" unique_id=359050356 instance=ExtResource("10_x1yin")]
+scale = Vector2(1.75, 1.75)
+
+[node name="Margin" type="MarginContainer" parent="Safe/Column/Body/List/Content" unique_id=755997708]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 40
+
+[node name="Sections" type="VBoxContainer" parent="Safe/Column/Body/List/Content/Margin" unique_id=1940270697]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Hat" type="VBoxContainer" parent="Safe/Column/Body/List/Content/Margin/Sections" unique_id=1811774545]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="PanelContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Hat" unique_id=514751075]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_8s65d")
+
+[node name="Words" type="Label" parent="Safe/Column/Body/List/Content/Margin/Sections/Hat/Heading" unique_id=1662194179]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Hats"
+
+[node name="Cards" type="GridContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Hat" unique_id=602375071]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Trail" type="VBoxContainer" parent="Safe/Column/Body/List/Content/Margin/Sections" unique_id=871194245]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="PanelContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Trail" unique_id=1047751890]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ehhm8")
+
+[node name="Words" type="Label" parent="Safe/Column/Body/List/Content/Margin/Sections/Trail/Heading" unique_id=726298225]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Dash trails"
+
+[node name="Cards" type="GridContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Trail" unique_id=823547470]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Boom" type="VBoxContainer" parent="Safe/Column/Body/List/Content/Margin/Sections" unique_id=951669757]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="PanelContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Boom" unique_id=316037570]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ycl6j")
+
+[node name="Words" type="Label" parent="Safe/Column/Body/List/Content/Margin/Sections/Boom/Heading" unique_id=982479264]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Bursts"
+
+[node name="Cards" type="GridContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Boom" unique_id=493032046]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Lamp" type="VBoxContainer" parent="Safe/Column/Body/List/Content/Margin/Sections" unique_id=579596740]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="PanelContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Lamp" unique_id=214395103]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_827su")
+
+[node name="Words" type="Label" parent="Safe/Column/Body/List/Content/Margin/Sections/Lamp/Heading" unique_id=878839184]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Lanterns"
+
+[node name="Cards" type="GridContainer" parent="Safe/Column/Body/List/Content/Margin/Sections/Lamp" unique_id=742363271]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[connection signal="draw" from="Safe/Column/Body/List/Content/Stage/Middle/Burst" to="Safe/Column/Body/List/Content/Stage" method="draw_burst"]

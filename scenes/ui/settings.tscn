@@ -1,0 +1,378 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_mn4ci"]
+[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="2_2vpyc"]
+[ext_resource type="Texture2D" path="res://art/ui/sound_on.svg" id="3_n58ha"]
+[ext_resource type="Texture2D" path="res://art/ui/music.svg" id="4_ofdip"]
+[ext_resource type="Texture2D" path="res://art/ui/vibrate.svg" id="5_b0ygv"]
+[ext_resource type="Texture2D" path="res://art/ui/shake.svg" id="6_7d8i4"]
+[ext_resource type="Script" path="res://scripts/ui/chunky_button.gd" id="7_sft54"]
+[ext_resource type="Texture2D" path="res://art/ui/play.svg" id="8_jmdun"]
+[ext_resource type="Texture2D" path="res://art/ui/home.svg" id="9_0lxx6"]
+[ext_resource type="Texture2D" path="res://art/ui/close.svg" id="10_qc1h2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fq36e"]
+content_margin_left = 16.0
+content_margin_top = 2.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.56078434, 0.47843137, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+corner_detail = 12
+
+[sub_resource type="Animation" id="Animation_bnj55"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Holder:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.3),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shade:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3218y"]
+_data = {
+&"appear": SubResource("Animation_bnj55")
+}
+
+[node name="Settings" type="Control" unique_id=605139612]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_mn4ci")
+script = ExtResource("2_2vpyc")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1652639595]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.047058824, 0.023529412, 0.1254902, 0.78)
+
+[node name="Middle" type="CenterContainer" parent="." unique_id=1541698239]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Holder" type="MarginContainer" parent="Middle" unique_id=1945650057]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Paper" type="PanelContainer" parent="Middle/Holder" unique_id=756963440]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Paper"
+
+[node name="Rows" type="VBoxContainer" parent="Middle/Holder/Paper" unique_id=611889808]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SoundRow" type="HBoxContainer" parent="Middle/Holder/Paper/Rows" unique_id=158532170]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="SoundPicture" type="TextureRect" parent="Middle/Holder/Paper/Rows/SoundRow" unique_id=1817708306]
+unique_name_in_owner = true
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_n58ha")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/SoundRow" unique_id=638829543]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Sound"
+
+[node name="Sound" type="CheckButton" parent="Middle/Holder/Paper/Rows/SoundRow" unique_id=446683498]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+button_pressed = true
+
+[node name="MusicRow" type="HBoxContainer" parent="Middle/Holder/Paper/Rows" unique_id=1501692388]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Picture" type="TextureRect" parent="Middle/Holder/Paper/Rows/MusicRow" unique_id=1074278026]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_ofdip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/MusicRow" unique_id=603707826]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Music"
+
+[node name="Music" type="HSlider" parent="Middle/Holder/Paper/Rows/MusicRow" unique_id=572412888]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 44)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="EffectsRow" type="HBoxContainer" parent="Middle/Holder/Paper/Rows" unique_id=757317517]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Picture" type="TextureRect" parent="Middle/Holder/Paper/Rows/EffectsRow" unique_id=1568995464]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_n58ha")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/EffectsRow" unique_id=321853176]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Effects"
+
+[node name="Effects" type="HSlider" parent="Middle/Holder/Paper/Rows/EffectsRow" unique_id=1688434072]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 44)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="Line" type="ColorRect" parent="Middle/Holder/Paper/Rows" unique_id=1519743606]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.105882354, 0.0627451, 0.21176471, 0.14)
+
+[node name="VibrationRow" type="HBoxContainer" parent="Middle/Holder/Paper/Rows" unique_id=980808587]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Picture" type="TextureRect" parent="Middle/Holder/Paper/Rows/VibrationRow" unique_id=1962905363]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_b0ygv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/VibrationRow" unique_id=1832729258]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Vibration"
+
+[node name="Vibration" type="CheckButton" parent="Middle/Holder/Paper/Rows/VibrationRow" unique_id=321576633]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+button_pressed = true
+
+[node name="ShakeRow" type="HBoxContainer" parent="Middle/Holder/Paper/Rows" unique_id=402503681]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Picture" type="TextureRect" parent="Middle/Holder/Paper/Rows/ShakeRow" unique_id=1375497017]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_7d8i4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/ShakeRow" unique_id=1272222592]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Screen shake"
+
+[node name="Shake" type="CheckButton" parent="Middle/Holder/Paper/Rows/ShakeRow" unique_id=1291471015]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+button_pressed = true
+
+[node name="PauseButtons" type="VBoxContainer" parent="Middle/Holder/Paper/Rows" unique_id=305851627]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Gap" type="Control" parent="Middle/Holder/Paper/Rows/PauseButtons" unique_id=1004144315]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="KeepGoing" type="Button" parent="Middle/Holder/Paper/Rows/PauseButtons" unique_id=350868552]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"GoButton"
+script = ExtResource("7_sft54")
+
+[node name="Content" type="CenterContainer" parent="Middle/Holder/Paper/Rows/PauseButtons/KeepGoing" unique_id=557916270]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Middle/Holder/Paper/Rows/PauseButtons/KeepGoing/Content" unique_id=2031166529]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Middle/Holder/Paper/Rows/PauseButtons/KeepGoing/Content/Row" unique_id=1898356917]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_jmdun")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/PauseButtons/KeepGoing/Content/Row" unique_id=1808450648]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Keep going"
+
+[node name="Home" type="Button" parent="Middle/Holder/Paper/Rows/PauseButtons" unique_id=831038482]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+theme_type_variation = &"DimButton"
+script = ExtResource("7_sft54")
+
+[node name="Content" type="CenterContainer" parent="Middle/Holder/Paper/Rows/PauseButtons/Home" unique_id=681462525]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Middle/Holder/Paper/Rows/PauseButtons/Home/Content" unique_id=1534649157]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Middle/Holder/Paper/Rows/PauseButtons/Home/Content/Row" unique_id=81255813]
+self_modulate = Color(0.8509804, 0.7882353, 1, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_0lxx6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Middle/Holder/Paper/Rows/PauseButtons/Home/Content/Row" unique_id=1710894563]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8509804, 0.7882353, 1, 1)
+text = "Home"
+
+[node name="Fresh" type="Button" parent="Middle/Holder/Paper/Rows" unique_id=1938177389]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Plain"
+text = "Start fresh"
+
+[node name="Top" type="Control" parent="Middle/Holder" unique_id=364632463]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Banner" type="PanelContainer" parent="Middle/Holder/Top" unique_id=1853064946]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -105.0
+offset_top = -30.0
+offset_right = 105.0
+offset_bottom = 30.0
+rotation = -0.034906585
+pivot_offset = Vector2(105, 30)
+theme_override_styles/panel = SubResource("StyleBoxFlat_fq36e")
+
+[node name="Heading" type="Label" parent="Middle/Holder/Top/Banner" unique_id=818677645]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Middle/Holder/Top" unique_id=1591934699]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = 26.0
+theme_type_variation = &"SquareButton"
+icon = ExtResource("10_qc1h2")
+icon_alignment = 1
+
+[node name="Appear" type="AnimationPlayer" parent="." unique_id=860166901]
+libraries/ = SubResource("AnimationLibrary_3218y")

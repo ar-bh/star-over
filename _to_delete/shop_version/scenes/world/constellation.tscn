@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/constellation.gd" id="1_t2vyo"]
+[ext_resource type="Shader" path="res://art/world/dash_scroll.gdshader" id="2_gwd7l"]
+[ext_resource type="Texture2D" path="res://art/world/dash.png" id="3_3skox"]
+[ext_resource type="Material" path="res://art/world/glow_material.tres" id="4_v3v7i"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="5_pgjgo"]
+[ext_resource type="Texture2D" path="res://art/world/star_gold.png" id="6_68pje"]
+[ext_resource type="Texture2D" path="res://art/world/star_cream.png" id="7_5i1g0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7rs6u"]
+shader = ExtResource("2_gwd7l")
+
+[node name="Constellation" type="Node2D" unique_id=1149189423]
+script = ExtResource("1_t2vyo")
+
+[node name="Line" type="Line2D" parent="." unique_id=905557908]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_7rs6u")
+points = PackedVector2Array(26, 0, 75.71429, 20, 125.42857, -20, 175.14285, 20, 224.85715, -20, 274.57144, 20, 324.2857, -20, 374, 0)
+width = 4.0
+texture = ExtResource("3_3skox")
+texture_mode = 1
+
+[node name="Stars" type="Node2D" parent="." unique_id=630213490]
+
+[node name="Star1" type="Node2D" parent="Stars" unique_id=1742116184]
+position = Vector2(75.71429, 20)
+
+[node name="Glow" type="Sprite2D" parent="Stars/Star1" unique_id=642084558]
+self_modulate = Color(1, 0.8745098, 0.43137255, 0.267)
+material = ExtResource("4_v3v7i")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("5_pgjgo")
+
+[node name="Look" type="Sprite2D" parent="Stars/Star1" unique_id=1393770222]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_68pje")
+
+[node name="Star2" type="Node2D" parent="Stars" unique_id=274686816]
+position = Vector2(125.42857, -20)
+
+[node name="Glow" type="Sprite2D" parent="Stars/Star2" unique_id=1029916776]
+self_modulate = Color(1, 0.8745098, 0.43137255, 0.267)
+material = ExtResource("4_v3v7i")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("5_pgjgo")
+
+[node name="Look" type="Sprite2D" parent="Stars/Star2" unique_id=1567905140]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_5i1g0")
+
+[node name="Star3" type="Node2D" parent="Stars" unique_id=69536657]
+position = Vector2(175.14285, 20)
+
+[node name="Glow" type="Sprite2D" parent="Stars/Star3" unique_id=484880863]
+self_modulate = Color(1, 0.8745098, 0.43137255, 0.267)
+material = ExtResource("4_v3v7i")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("5_pgjgo")
+
+[node name="Look" type="Sprite2D" parent="Stars/Star3" unique_id=627122827]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_68pje")
+
+[node name="Star4" type="Node2D" parent="Stars" unique_id=1975006022]
+position = Vector2(224.85715, -20)
+
+[node name="Glow" type="Sprite2D" parent="Stars/Star4" unique_id=1104530008]
+self_modulate = Color(1, 0.8745098, 0.43137255, 0.267)
+material = ExtResource("4_v3v7i")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("5_pgjgo")
+
+[node name="Look" type="Sprite2D" parent="Stars/Star4" unique_id=344409709]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_5i1g0")
+
+[node name="Star5" type="Node2D" parent="Stars" unique_id=734997683]
+position = Vector2(274.57144, 20)
+
+[node name="Glow" type="Sprite2D" parent="Stars/Star5" unique_id=1340198540]
+self_modulate = Color(1, 0.8745098, 0.43137255, 0.267)
+material = ExtResource("4_v3v7i")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("5_pgjgo")
+
+[node name="Look" type="Sprite2D" parent="Stars/Star5" unique_id=1792831643]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_68pje")
+
+[node name="Star6" type="Node2D" parent="Stars" unique_id=1364692129]
+position = Vector2(324.2857, -20)
+
+[node name="Glow" type="Sprite2D" parent="Stars/Star6" unique_id=1462434559]
+self_modulate = Color(1, 0.8745098, 0.43137255, 0.267)
+material = ExtResource("4_v3v7i")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("5_pgjgo")
+
+[node name="Look" type="Sprite2D" parent="Stars/Star6" unique_id=2013896205]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_5i1g0")

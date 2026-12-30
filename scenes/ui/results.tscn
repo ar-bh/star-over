@@ -1,0 +1,315 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_n61i1"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="2_h1wul"]
+[ext_resource type="Script" path="res://scripts/ui/portrait.gd" id="3_mj5lx"]
+[ext_resource type="PackedScene" path="res://scenes/world/star_look.tscn" id="4_a2dxb"]
+[ext_resource type="FontFile" path="res://fonts/caveat_brush.ttf" id="5_yffkg"]
+[ext_resource type="Texture2D" path="res://art/lanterns/paper_gold_0.png" id="6_iil2r"]
+[ext_resource type="Script" path="res://scripts/ui/chunky_button.gd" id="7_cn4df"]
+[ext_resource type="Texture2D" path="res://art/ui/again.svg" id="8_kfm2i"]
+[ext_resource type="Texture2D" path="res://art/ui/home.svg" id="9_ti354"]
+[ext_resource type="Texture2D" path="res://art/ui/replay.svg" id="10_7cv43"]
+[ext_resource type="Texture2D" path="res://art/ui/collection.svg" id="11_a3w2b"]
+[ext_resource type="PackedScene" path="res://scenes/ui/alert.tscn" id="12_vlpt1"]
+
+[sub_resource type="Gradient" id="Gradient_gbgc4"]
+offsets = PackedFloat32Array(0, 1, 0.6)
+colors = PackedColorArray(0.105882354, 0.0627451, 0.21176471, 0.85, 0.105882354, 0.0627451, 0.21176471, 1, 0.14117648, 0.09019608, 0.28235295, 0.9)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hsgj0"]
+gradient = SubResource("Gradient_gbgc4")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qoosx"]
+font = ExtResource("5_yffkg")
+font_size = 112
+font_color = Color(1, 0.8745098, 0.43137255, 1)
+outline_size = 22
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_size = 22
+shadow_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pnx0m"]
+font = ExtResource("5_yffkg")
+font_size = 25
+font_color = Color(1, 0.9647059, 0.8117647, 1)
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+
+[sub_resource type="Animation" id="Animation_xqu26"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Safe/Column/Summary/Portrait/Star:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(1.7, 1.7), Vector2(1.45, 1.45)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jk0fp"]
+_data = {
+&"appear": SubResource("Animation_xqu26")
+}
+
+[node name="Results" type="Control" unique_id=108845689]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_n61i1")
+
+[node name="Shade" type="TextureRect" parent="." unique_id=1552098868]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_hsgj0")
+expand_mode = 1
+
+[node name="Safe" type="Control" parent="." unique_id=24511552]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_h1wul")
+
+[node name="Column" type="Control" parent="Safe" unique_id=382169039]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = 200.0
+mouse_filter = 2
+
+[node name="Summary" type="VBoxContainer" parent="Safe/Column" unique_id=50664102]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 56.0
+offset_right = -20.0
+offset_bottom = -190.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Portrait" type="Control" parent="Safe/Column/Summary" unique_id=1173334325]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 118)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("3_mj5lx")
+
+[node name="Star" parent="Safe/Column/Summary/Portrait" unique_id=359050356 instance=ExtResource("4_a2dxb")]
+position = Vector2(75, 72)
+scale = Vector2(1.45, 1.45)
+
+[node name="Height" type="Label" parent="Safe/Column/Summary" unique_id=1775276508]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+text = "0 m"
+label_settings = SubResource("LabelSettings_qoosx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Best" type="Label" parent="Safe/Column/Summary" unique_id=1923294948]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Best 0 m"
+label_settings = SubResource("LabelSettings_pnx0m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewBest" type="Control" parent="Safe/Column/Summary" unique_id=2127509772]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Ribbon" type="PanelContainer" parent="Safe/Column/Summary/NewBest" unique_id=690141237]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+rotation = -0.05235988
+pivot_offset = Vector2(85, 26)
+theme_type_variation = &"Ribbon"
+
+[node name="Text" type="Label" parent="Safe/Column/Summary/NewBest/Ribbon" unique_id=366383279]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "New best!"
+horizontal_alignment = 1
+
+[node name="Coins" type="HBoxContainer" parent="Safe/Column/Summary" unique_id=1236070735]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Safe/Column/Summary/Coins" unique_id=1187812501]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("6_iil2r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Got" type="Label" parent="Safe/Column/Summary/Coins" unique_id=728927896]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(1, 0.8745098, 0.43137255, 1)
+text = "0 lanterns"
+
+[node name="FoundRow" type="VBoxContainer" parent="Safe/Column/Summary" unique_id=1394984075]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Words" type="Label" parent="Safe/Column/Summary/FoundRow" unique_id=688927853]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "You found"
+horizontal_alignment = 1
+
+[node name="Finds" type="HBoxContainer" parent="Safe/Column/Summary/FoundRow" unique_id=1871431368]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Safe/Column" unique_id=1885881398]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -182.0
+offset_right = -20.0
+offset_bottom = -18.0
+theme_override_constants/separation = 13
+
+[node name="StarOver" type="Button" parent="Safe/Column/Buttons" unique_id=890382182]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+theme_type_variation = &"GoButton"
+script = ExtResource("7_cn4df")
+
+[node name="Content" type="CenterContainer" parent="Safe/Column/Buttons/StarOver" unique_id=576672362]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Safe/Column/Buttons/StarOver/Content" unique_id=1663490891]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Safe/Column/Buttons/StarOver/Content/Row" unique_id=1682969781]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_kfm2i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Safe/Column/Buttons/StarOver/Content/Row" unique_id=539814535]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Star over"
+
+[node name="Row" type="HBoxContainer" parent="Safe/Column/Buttons" unique_id=1981879437]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Home" type="Button" parent="Safe/Column/Buttons/Row" unique_id=1288354284]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 67)
+layout_mode = 2
+theme_type_variation = &"DimButton"
+icon = ExtResource("9_ti354")
+icon_alignment = 1
+
+[node name="Replay" type="Button" parent="Safe/Column/Buttons/Row" unique_id=160408143]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 67)
+layout_mode = 2
+theme_type_variation = &"DimButton"
+icon = ExtResource("10_7cv43")
+icon_alignment = 1
+
+[node name="Collection" type="Button" parent="Safe/Column/Buttons/Row" unique_id=291251885]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 67)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PinkButton"
+script = ExtResource("7_cn4df")
+
+[node name="Content" type="CenterContainer" parent="Safe/Column/Buttons/Row/Collection" unique_id=2057379274]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Safe/Column/Buttons/Row/Collection/Content" unique_id=668491020]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Picture" type="TextureRect" parent="Safe/Column/Buttons/Row/Collection/Content/Row" unique_id=320599515]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_a3w2b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Safe/Column/Buttons/Row/Collection/Content/Row" unique_id=1913161598]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Collection"
+
+[node name="Alert" parent="Safe/Column/Buttons/Row/Collection" unique_id=275973496 instance=ExtResource("12_vlpt1")]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -22.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 18.0
+
+[node name="Appear" type="AnimationPlayer" parent="." unique_id=1286397386]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_jk0fp")

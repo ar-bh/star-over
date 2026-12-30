@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkn27"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.30980393, 0.4745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 12
+
+[sub_resource type="Animation" id="Animation_1i12p"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.36, 1.47, 1.6),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 0.0, -0.24, 0.24, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xqi41"]
+_data = {
+&"nudge": SubResource("Animation_1i12p")
+}
+
+[node name="Alert" type="PanelContainer" unique_id=275973496]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 30.0
+offset_bottom = 30.0
+pivot_offset = Vector2(15, 15)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dkn27")
+
+[node name="Mark" type="Label" parent="." unique_id=2132426434]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nudge" type="AnimationPlayer" parent="." unique_id=251070926]
+libraries/ = SubResource("AnimationLibrary_xqi41")
+autoplay = &"nudge"

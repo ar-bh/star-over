@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="1_5fq2l"]
+[ext_resource type="Material" path="res://art/world/glow_material.tres" id="2_pree1"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="3_36bgu"]
+[ext_resource type="SpriteFrames" path="res://art/lanterns/paper.tres" id="4_7d8vp"]
+[ext_resource type="Texture2D" path="res://art/world/twinkle.png" id="5_kepmm"]
+
+[node name="GoldLantern" type="Node2D" unique_id=2054757501]
+script = ExtResource("1_5fq2l")
+gold = true
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=88888311]
+self_modulate = Color(1, 0.88235295, 0.2901961, 0.53)
+z_index = -1
+material = ExtResource("2_pree1")
+scale = Vector2(1.4375, 1.4375)
+texture = ExtResource("3_36bgu")
+
+[node name="Look" type="AnimatedSprite2D" parent="." unique_id=1196522899]
+scale = Vector2(0.488, 0.488)
+sprite_frames = ExtResource("4_7d8vp")
+animation = &"gold"
+offset = Vector2(0, 5)
+
+[node name="Sparkles" type="Node2D" parent="." unique_id=2139690510]
+
+[node name="Twinkle1" type="Sprite2D" parent="Sparkles" unique_id=1248545566]
+position = Vector2(32, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_kepmm")
+
+[node name="Twinkle2" type="Sprite2D" parent="Sparkles" unique_id=73428417]
+position = Vector2(9.888543, 30.43381)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_kepmm")
+
+[node name="Twinkle3" type="Sprite2D" parent="Sparkles" unique_id=1534305113]
+position = Vector2(-25.888546, 18.809126)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_kepmm")
+
+[node name="Twinkle4" type="Sprite2D" parent="Sparkles" unique_id=596545811]
+position = Vector2(-25.888542, -18.809132)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_kepmm")
+
+[node name="Twinkle5" type="Sprite2D" parent="Sparkles" unique_id=834689835]
+position = Vector2(9.888548, -30.433807)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_kepmm")

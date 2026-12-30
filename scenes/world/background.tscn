@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/background.gd" id="1_ppv23"]
+[ext_resource type="Texture2D" path="res://art/world/grain.png" id="2_n6dtm"]
+[ext_resource type="Texture2D" path="res://art/world/stars_0.png" id="3_5cnj0"]
+[ext_resource type="Texture2D" path="res://art/world/stars_1.png" id="4_0emqe"]
+[ext_resource type="Texture2D" path="res://art/world/stars_2.png" id="5_ylh37"]
+[ext_resource type="Texture2D" path="res://art/world/stars_3.png" id="6_mfd1s"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="7_5bbtp"]
+[ext_resource type="SpriteFrames" path="res://art/world/moon.tres" id="8_jghgd"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_0.png" id="9_w72ho"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_1.png" id="10_kxkju"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_2.png" id="11_5otfw"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_3.png" id="12_rlqnp"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_4.png" id="13_v1twu"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_5.png" id="14_rlgnr"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_6.png" id="15_d2jgw"]
+[ext_resource type="Texture2D" path="res://art/world/houses/back_7.png" id="16_a61mh"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_0.png" id="17_0dote"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_1.png" id="18_31icq"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_2.png" id="19_qwapc"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_3.png" id="20_h6gt8"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_4.png" id="21_wug1h"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_5.png" id="22_o6saf"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_6.png" id="23_bqxkx"]
+[ext_resource type="Texture2D" path="res://art/world/houses/front_7.png" id="24_dkfxo"]
+
+[sub_resource type="Gradient" id="Gradient_b5vtf"]
+colors = PackedColorArray(0.16470589, 0.101960786, 0.36862746, 1, 0.627451, 0.3137255, 0.56078434, 1)
+
+[sub_resource type="Gradient" id="Gradient_bdku3"]
+colors = PackedColorArray(0.1254902, 0.1254902, 0.37254903, 1, 0.29803923, 0.37254903, 0.68235296, 1)
+
+[sub_resource type="Gradient" id="Gradient_ml5r4"]
+colors = PackedColorArray(0.22745098, 0.07058824, 0.3137255, 1, 0.8509804, 0.3372549, 0.49803922, 1)
+
+[sub_resource type="Gradient" id="Gradient_0xrll"]
+colors = PackedColorArray(0.047058824, 0.19215687, 0.28235295, 1, 0.22745098, 0.6117647, 0.54901963, 1)
+
+[sub_resource type="Gradient" id="Gradient_hb1is"]
+colors = PackedColorArray(0.101960786, 0.06666667, 0.2509804, 1, 0.41568628, 0.27058825, 0.65882355, 1)
+
+[sub_resource type="Gradient" id="Gradient_dvdy4"]
+colors = PackedColorArray(0.2901961, 0.07058824, 0.21960784, 1, 0.9411765, 0.5411765, 0.3529412, 1)
+
+[sub_resource type="Gradient" id="Gradient_6ti3a"]
+colors = PackedColorArray(0.050980393, 0.02745098, 0.14901961, 1, 0.2, 0.1254902, 0.41960785, 1)
+
+[sub_resource type="Gradient" id="Gradient_5flc7"]
+colors = PackedColorArray(0.16470589, 0.101960786, 0.36862746, 1, 0.627451, 0.3137255, 0.56078434, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0d554"]
+gradient = SubResource("Gradient_5flc7")
+width = 8
+height = 512
+fill_to = Vector2(0, 1)
+
+[node name="Background" type="Node2D" unique_id=370214147]
+script = ExtResource("1_ppv23")
+skies = Array[Gradient]([SubResource("Gradient_b5vtf"), SubResource("Gradient_bdku3"), SubResource("Gradient_ml5r4"), SubResource("Gradient_0xrll"), SubResource("Gradient_hb1is"), SubResource("Gradient_dvdy4"), SubResource("Gradient_6ti3a")])
+
+[node name="SkyLayer" type="CanvasLayer" parent="." unique_id=1212163649]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="SkyLayer" unique_id=1591235719]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_0d554")
+expand_mode = 1
+
+[node name="Grain" type="Sprite2D" parent="." unique_id=58121540]
+texture_repeat = 2
+position = Vector2(-1000, 0)
+texture = ExtResource("2_n6dtm")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2400, 1600)
+
+[node name="Stars" type="Node2D" parent="." unique_id=171471909]
+
+[node name="Group1" type="Sprite2D" parent="Stars" unique_id=470775665]
+texture_repeat = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_5cnj0")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 7200)
+
+[node name="Group2" type="Sprite2D" parent="Stars" unique_id=744406738]
+texture_repeat = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_0emqe")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 7200)
+
+[node name="Group3" type="Sprite2D" parent="Stars" unique_id=849219054]
+texture_repeat = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_ylh37")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 7200)
+
+[node name="Group4" type="Sprite2D" parent="Stars" unique_id=1358916581]
+texture_repeat = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_mfd1s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 7200)
+
+[node name="Moon" type="Node2D" parent="." unique_id=624004135]
+position = Vector2(300, 248)
+
+[node name="Glow" type="Sprite2D" parent="Moon" unique_id=145048933]
+self_modulate = Color(1, 0.9647059, 0.8117647, 0.267)
+scale = Vector2(1.71875, 1.71875)
+texture = ExtResource("7_5bbtp")
+
+[node name="Look" type="AnimatedSprite2D" parent="Moon" unique_id=665562195]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("8_jghgd")
+animation = &"moon"
+autoplay = "moon"
+
+[node name="HousesBack" type="Node2D" parent="." unique_id=241736187]
+position = Vector2(0, 446)
+
+[node name="House1" type="Sprite2D" parent="HousesBack" unique_id=182778468]
+position = Vector2(-28, -184.95929)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_w72ho")
+centered = false
+
+[node name="House2" type="Sprite2D" parent="HousesBack" unique_id=1470995194]
+position = Vector2(30, -291.94107)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_kxkju")
+centered = false
+
+[node name="House3" type="Sprite2D" parent="HousesBack" unique_id=94515184]
+position = Vector2(88, -344.87598)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_5otfw")
+centered = false
+
+[node name="House4" type="Sprite2D" parent="HousesBack" unique_id=1480201440]
+position = Vector2(146, -292.36697)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_rlqnp")
+centered = false
+
+[node name="House5" type="Sprite2D" parent="HousesBack" unique_id=1253406816]
+position = Vector2(204, -271.85056)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_v1twu")
+centered = false
+
+[node name="House6" type="Sprite2D" parent="HousesBack" unique_id=655964236]
+position = Vector2(262, -157.03992)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_rlgnr")
+centered = false
+
+[node name="House7" type="Sprite2D" parent="HousesBack" unique_id=1366513935]
+position = Vector2(320, -148.44215)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_d2jgw")
+centered = false
+
+[node name="House8" type="Sprite2D" parent="HousesBack" unique_id=2108482915]
+position = Vector2(378, -219.40765)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_a61mh")
+centered = false
+
+[node name="HousesFront" type="Node2D" parent="." unique_id=68068358]
+position = Vector2(0, 536)
+
+[node name="House1" type="Sprite2D" parent="HousesFront" unique_id=88455601]
+position = Vector2(0, -264.37424)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_0dote")
+centered = false
+
+[node name="House2" type="Sprite2D" parent="HousesFront" unique_id=1335532298]
+position = Vector2(58, -142.95331)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_31icq")
+centered = false
+
+[node name="House3" type="Sprite2D" parent="HousesFront" unique_id=277441346]
+position = Vector2(116, -223.58444)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_qwapc")
+centered = false
+
+[node name="House4" type="Sprite2D" parent="HousesFront" unique_id=1399756172]
+position = Vector2(174, -206.68459)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_h6gt8")
+centered = false
+
+[node name="House5" type="Sprite2D" parent="HousesFront" unique_id=622573034]
+position = Vector2(232, -181.18712)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_wug1h")
+centered = false
+
+[node name="House6" type="Sprite2D" parent="HousesFront" unique_id=2010682951]
+position = Vector2(290, -243.15494)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_o6saf")
+centered = false
+
+[node name="House7" type="Sprite2D" parent="HousesFront" unique_id=295292748]
+position = Vector2(348, -228.00647)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("23_bqxkx")
+centered = false
+
+[node name="House8" type="Sprite2D" parent="HousesFront" unique_id=1226336383]
+position = Vector2(406, -262.0024)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("24_dkfxo")
+centered = false

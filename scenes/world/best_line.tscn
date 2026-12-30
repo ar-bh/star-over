@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://art/world/bunting.tres" id="1_2kka8"]
+
+[node name="BestLine" type="Node2D" unique_id=478290666]
+
+[node name="Flags" type="AnimatedSprite2D" parent="." unique_id=2030417592]
+position = Vector2(16, -10)
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("1_2kka8")
+animation = &"sway"
+autoplay = "sway"
+centered = false

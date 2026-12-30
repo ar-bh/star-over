@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_1otuu"]
+[ext_resource type="Texture2D" path="res://art/shop/hat_party.png" id="2_f4afq"]
+
+[node name="ShopCard" type="Button" unique_id=1440104237]
+custom_minimum_size = Vector2(0, 124)
+size_flags_horizontal = 3
+theme = ExtResource("1_1otuu")
+theme_type_variation = &"Card"
+toggle_mode = true
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=1329122888]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 6.0
+offset_right = -2.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Box" unique_id=2085049869]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_f4afq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Box" unique_id=389258402]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Party"
+horizontal_alignment = 1
+
+[node name="Price" type="Label" parent="Box" unique_id=1825357388]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "30"
+horizontal_alignment = 1

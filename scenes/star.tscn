@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cjdvabdicx4l7"]
+
+[ext_resource type="Script" uid="uid://c7tm5ieh8ag73" path="res://scripts/star.gd" id="1_mcqwg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mn11d"]
+radius = 17.0
+
+[sub_resource type="Curve" id="Curve_mn11d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9859813, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Star" type="CharacterBody2D" unique_id=2043521251]
+script = ExtResource("1_mcqwg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=46833090]
+shape = SubResource("CircleShape2D_mn11d")
+
+[node name="Skin" type="Polygon2D" parent="." unique_id=2128715385]
+scale = Vector2(0.34, 0.34)
+color = Color(1, 0.84313726, 0, 1)
+polygon = PackedVector2Array(50, 0, 49.03926, 9.754517, 46.193974, 19.134172, 41.57348, 27.778513, 35.35534, 35.35534, 27.778513, 41.57348, 19.13417, 46.193974, 9.754518, 49.03926, -2.1855694e-06, 50, -9.754517, 49.03926, -19.13417, 46.193977, -27.77851, 41.573483, -35.35534, 35.35534, -41.573483, 27.77851, -46.193974, 19.134174, -49.039265, 9.754516, -50, -4.371139e-06, -49.039265, -9.754513, -46.193974, -19.13417, -41.57348, -27.778515, -35.355343, -35.355335, -27.77852, -41.573475, -19.134178, -46.193974, -9.754519, -49.03926, 5.9624404e-07, -50, 9.75452, -49.03926, 19.13418, -46.193974, 27.778503, -41.573486, 35.35533, -35.355343, 41.57348, -27.778515, 46.193977, -19.13417, 49.039265, -9.754512)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=365755068]
+limit_right = 400
+limit_bottom = 800
+
+[node name="AimLine" type="Line2D" parent="." unique_id=1719242285]
+points = PackedVector2Array(729, 74)
+width_curve = SubResource("Curve_mn11d")
+begin_cap_mode = 2
+end_cap_mode = 2

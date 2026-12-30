@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_po8ou"]
+[ext_resource type="Script" path="res://scripts/ui/collection_card.gd" id="2_uba6g"]
+[ext_resource type="Texture2D" path="res://art/items/hat_party.png" id="3_uauwv"]
+[ext_resource type="Texture2D" path="res://art/ui/tick.svg" id="4_d3jxt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ot6nc"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.29411766, 0.18431373, 0.5254902, 1)
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3w3su"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(0.49803922, 0.827451, 0.41960785, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbge5"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 0)
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uq2pw"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.30980393, 0.4745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[node name="CollectionCard" type="Button" unique_id=719572278 groups=["collection_cards"]]
+custom_minimum_size = Vector2(0, 156)
+pivot_offset = Vector2(90, 78)
+size_flags_horizontal = 3
+mouse_filter = 1
+theme = ExtResource("1_po8ou")
+theme_type_variation = &"Card"
+toggle_mode = true
+script = ExtResource("2_uba6g")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=2025226625]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Window" type="PanelContainer" parent="Box" unique_id=1158183867]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ot6nc")
+
+[node name="Picture" type="TextureRect" parent="Box/Window" unique_id=268204372]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_uauwv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Box" unique_id=1767717312]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Party hat"
+horizontal_alignment = 1
+
+[node name="Bottom" type="HBoxContainer" parent="Box" unique_id=978579396]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Using" type="PanelContainer" parent="Box/Bottom" unique_id=306676483]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3w3su")
+
+[node name="Row" type="HBoxContainer" parent="Box/Bottom/Using" unique_id=161525352]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Tick" type="TextureRect" parent="Box/Bottom/Using/Row" unique_id=1570007804]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_d3jxt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Box/Bottom/Using/Row" unique_id=159284682]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Using"
+
+[node name="Yours" type="PanelContainer" parent="Box/Bottom" unique_id=271011138]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dbge5")
+
+[node name="Row" type="HBoxContainer" parent="Box/Bottom/Yours" unique_id=1906207354]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Words" type="Label" parent="Box/Bottom/Yours/Row" unique_id=73983675]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.41960785, 0.3529412, 0.5882353, 1)
+text = "Tap to use"
+
+[node name="Where" type="Label" parent="Box/Bottom" unique_id=1586839048]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.41960785, 0.3529412, 0.5882353, 1)
+text = "Above 12 m"
+
+[node name="New" type="PanelContainer" parent="." unique_id=1142737056]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -52.0
+offset_top = -8.0
+offset_right = 4.0
+offset_bottom = 20.0
+rotation = 0.13962634
+pivot_offset = Vector2(28, 14)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uq2pw")
+
+[node name="Words" type="Label" parent="New" unique_id=595685271]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "New"

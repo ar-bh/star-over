@@ -1,0 +1,3 @@
+Every sound here was made from real recordings in the Versilian Community Sample Library (VCSL).
+It is CC0: free for anything, including paid games, with no credit needed.
+https://github.com/sgossner/VCSL

@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dark.gd" id="1_d5p06"]
+[ext_resource type="Texture2D" path="res://art/world/eyes.png" id="2_ljhne"]
+
+[node name="Dark" type="Node2D" unique_id=2016224870]
+script = ExtResource("1_d5p06")
+
+[node name="Body" type="Polygon2D" parent="." unique_id=1076060058]
+color = Color(0.02745098, 0.011764706, 0.101960786, 1)
+polygon = PackedVector2Array(-600, 0, 1000, 0, 1000, 1500, -600, 1500)
+
+[node name="Edge" type="Line2D" parent="." unique_id=83379000]
+points = PackedVector2Array(-600, 0, 1000, 0)
+width = 2.0
+default_color = Color(0.56078434, 0.35686275, 1, 1)
+antialiased = true
+
+[node name="Wave1" type="Line2D" parent="." unique_id=1104311145]
+points = PackedVector2Array(-600, 9, 1000, 9)
+width = 1.5
+default_color = Color(0.56078434, 0.35686275, 1, 0.58)
+antialiased = true
+
+[node name="Wave2" type="Line2D" parent="." unique_id=824181503]
+points = PackedVector2Array(-600, 18, 1000, 18)
+width = 1.5
+default_color = Color(0.56078434, 0.35686275, 1, 0.41)
+antialiased = true
+
+[node name="Wave3" type="Line2D" parent="." unique_id=1335365890]
+points = PackedVector2Array(-600, 27, 1000, 27)
+width = 1.5
+default_color = Color(0.56078434, 0.35686275, 1, 0.24)
+antialiased = true
+
+[node name="Eyes" type="Node2D" parent="." unique_id=1327905130]
+
+[node name="Pair1" type="Sprite2D" parent="Eyes" unique_id=1451156637]
+position = Vector2(61.56669, 49.60049)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ljhne")
+
+[node name="Pair2" type="Sprite2D" parent="Eyes" unique_id=1974949543]
+position = Vector2(137.98851, 68.52803)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ljhne")
+
+[node name="Pair3" type="Sprite2D" parent="Eyes" unique_id=1741299609]
+position = Vector2(207.15692, 77.89344)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ljhne")
+
+[node name="Pair4" type="Sprite2D" parent="Eyes" unique_id=1364821411]
+position = Vector2(284.49554, 68.603386)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ljhne")
+
+[node name="Pair5" type="Sprite2D" parent="Eyes" unique_id=394958733]
+position = Vector2(367.95444, 64.97356)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ljhne")

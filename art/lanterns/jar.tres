@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_coral_0.png" id="1_h8i0q"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_coral_1.png" id="2_bitbs"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_coral_2.png" id="3_r4ste"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_gold_0.png" id="4_00tbq"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_gold_1.png" id="5_bfgt2"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_gold_2.png" id="6_yegpc"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_pink_0.png" id="7_xvt4r"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_pink_1.png" id="8_iyj7j"]
+[ext_resource type="Texture2D" path="res://art/lanterns/jar_pink_2.png" id="9_1jaok"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_h8i0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bitbs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r4ste")
+}],
+"loop": 1,
+"name": &"coral",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_00tbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bfgt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yegpc")
+}],
+"loop": 1,
+"name": &"gold",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_xvt4r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_iyj7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1jaok")
+}],
+"loop": 1,
+"name": &"pink",
+"speed": 7.0
+}]

@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_4inpj"]
+[ext_resource type="FontFile" path="res://fonts/caveat_brush.ttf" id="2_8fwbo"]
+[ext_resource type="Script" path="res://scripts/ui/chunky_button.gd" id="3_2rlsb"]
+[ext_resource type="Texture2D" path="res://art/ui/play.svg" id="4_coo1x"]
+[ext_resource type="Texture2D" path="res://art/ui/sound_on.svg" id="5_2jkta"]
+[ext_resource type="Texture2D" path="res://art/ui/home.svg" id="6_ht4ye"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7yca1"]
+font = ExtResource("2_8fwbo")
+font_size = 64
+font_color = Color(1, 0.8745098, 0.43137255, 1)
+outline_size = 12
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_size = 12
+shadow_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_offset = Vector2(0, 4)
+
+[node name="PauseMenu" type="Control" unique_id=517505380]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_4inpj")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1901166074]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.047058824, 0.023529412, 0.1254902, 0.79)
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=2038188863]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -155.0
+offset_top = -170.0
+offset_right = 155.0
+offset_bottom = 170.0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Heading" type="Label" parent="Menu" unique_id=106090261]
+layout_mode = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_7yca1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="Menu" unique_id=1708453737]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+theme_type_variation = &"GoButton"
+script = ExtResource("3_2rlsb")
+
+[node name="Content" type="CenterContainer" parent="Menu/Resume" unique_id=852525422]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Menu/Resume/Content" unique_id=368993552]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Menu/Resume/Content/Row" unique_id=83222081]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_coo1x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Menu/Resume/Content/Row" unique_id=1514632828]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Keep going"
+
+[node name="Sound" type="Button" parent="Menu" unique_id=1083889948]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 67)
+layout_mode = 2
+script = ExtResource("3_2rlsb")
+
+[node name="Content" type="CenterContainer" parent="Menu/Sound" unique_id=221351431]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Menu/Sound/Content" unique_id=1409228391]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Menu/Sound/Content/Row" unique_id=1657437048]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_2jkta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Menu/Sound/Content/Row" unique_id=6969647]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Sound on"
+
+[node name="Home" type="Button" parent="Menu" unique_id=1866861879]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 67)
+layout_mode = 2
+theme_type_variation = &"DimButton"
+script = ExtResource("3_2rlsb")
+
+[node name="Content" type="CenterContainer" parent="Menu/Home" unique_id=507576280]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Menu/Home/Content" unique_id=1096830586]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Menu/Home/Content/Row" unique_id=1408214878]
+self_modulate = Color(0.8509804, 0.7882353, 1, 1)
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_ht4ye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Menu/Home/Content/Row" unique_id=1611364911]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.8509804, 0.7882353, 1, 1)
+text = "Home"

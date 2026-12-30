@@ -1,0 +1,317 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_7g32y"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="2_wic55"]
+[ext_resource type="FontFile" path="res://fonts/caveat_brush.ttf" id="3_6gsjl"]
+[ext_resource type="Texture2D" path="res://art/ui/hand.svg" id="4_ucrg0"]
+[ext_resource type="PackedScene" path="res://scenes/ui/coins.tscn" id="5_30ftl"]
+[ext_resource type="Script" path="res://scripts/ui/chunky_button.gd" id="6_xuj3y"]
+[ext_resource type="Texture2D" path="res://art/ui/shop.svg" id="7_5tjko"]
+[ext_resource type="PackedScene" path="res://scenes/ui/alert.tscn" id="8_vixch"]
+[ext_resource type="Texture2D" path="res://art/ui/sound_on.svg" id="9_haxvf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5jry6"]
+font = ExtResource("3_6gsjl")
+font_size = 108
+font_color = Color(1, 0.8745098, 0.43137255, 1)
+outline_size = 26
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_size = 26
+shadow_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_offset = Vector2(0, 9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sy1ay"]
+font = ExtResource("3_6gsjl")
+font_size = 108
+font_color = Color(1, 0.56078434, 0.47843137, 1)
+outline_size = 26
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_size = 26
+shadow_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_offset = Vector2(0, 9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0v0hc"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+bg_color = Color(0.22745098, 0.1254902, 0.40784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_c05em"]
+font = ExtResource("3_6gsjl")
+font_size = 22
+font_color = Color(1, 0.9647059, 0.8117647, 1)
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+
+[sub_resource type="Animation" id="Animation_ejanf"]
+length = 2.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:position:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.3, 2.6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [90.0, 83.0, 90.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.3, 2.6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [-0.08726646259971647, -0.061086523819801536, -0.08726646259971647]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cdd3q"]
+_data = {
+&"bob": SubResource("Animation_ejanf")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_qq3eo"]
+font = ExtResource("3_6gsjl")
+font_size = 25
+font_color = Color(1, 0.9647059, 0.8117647, 1)
+outline_size = 8
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+
+[sub_resource type="Animation" id="Animation_our5a"]
+length = 1.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hand:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.38, 1.24, 1.9),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [-14.0, 4.0, 56.0, 56.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hand:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.38, 1.24, 1.52, 1.9),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b3t6f"]
+_data = {
+&"drag": SubResource("Animation_our5a")
+}
+
+[node name="Home" type="Control" unique_id=278539196]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_7g32y")
+
+[node name="Safe" type="Control" parent="." unique_id=497573763]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_wic55")
+
+[node name="Column" type="Control" parent="Safe" unique_id=1014107897]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = 200.0
+mouse_filter = 2
+
+[node name="Title" type="Control" parent="Safe/Column" unique_id=1168666232]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_top = 0.09
+anchor_right = 1.0
+anchor_bottom = 0.09
+mouse_filter = 2
+
+[node name="Logo" type="Control" parent="Safe/Column/Title" unique_id=985942232]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 90.0
+offset_bottom = 90.0
+rotation = -0.08726646
+mouse_filter = 2
+
+[node name="Star" type="Label" parent="Safe/Column/Title/Logo" unique_id=1776630903]
+layout_mode = 0
+offset_left = -190.0
+offset_top = -106.0
+offset_right = 170.0
+offset_bottom = 31.0
+text = "Star"
+label_settings = SubResource("LabelSettings_5jry6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Over" type="Label" parent="Safe/Column/Title/Logo" unique_id=1438325947]
+layout_mode = 0
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 117.0
+text = "Over"
+label_settings = SubResource("LabelSettings_sy1ay")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestPill" type="PanelContainer" parent="Safe/Column/Title" unique_id=1885166769]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 212.0
+offset_right = 80.0
+offset_bottom = 252.0
+grow_horizontal = 2
+theme_type_variation = &"Pill"
+theme_override_styles/panel = SubResource("StyleBoxFlat_0v0hc")
+
+[node name="Best" type="Label" parent="Safe/Column/Title/BestPill" unique_id=1660688326]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Best 0 m"
+label_settings = SubResource("LabelSettings_c05em")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bob" type="AnimationPlayer" parent="Safe/Column/Title" unique_id=1247953219]
+libraries/ = SubResource("AnimationLibrary_cdd3q")
+autoplay = &"bob"
+
+[node name="Guide" type="Control" parent="Safe/Column" unique_id=879168923]
+anchors_preset = 0
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 0.7
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Safe/Column/Guide" unique_id=81369272]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 174.0
+offset_bottom = 91.0
+text = "Drag back,
+let go!"
+label_settings = SubResource("LabelSettings_qq3eo")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Hand" type="TextureRect" parent="Safe/Column/Guide" unique_id=1139793523]
+layout_mode = 0
+offset_left = 204.0
+offset_right = 258.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("4_ucrg0")
+
+[node name="Drag" type="AnimationPlayer" parent="Safe/Column/Guide" unique_id=702433397]
+libraries/ = SubResource("AnimationLibrary_b3t6f")
+autoplay = &"drag"
+
+[node name="Coins" parent="Safe/Column" unique_id=1776693379 instance=ExtResource("5_30ftl")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 14.0
+offset_bottom = 12.0
+
+[node name="Dock" type="HBoxContainer" parent="Safe/Column" unique_id=1832450996]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -84.0
+offset_right = -16.0
+offset_bottom = -16.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Shop" type="Button" parent="Safe/Column/Dock" unique_id=275923002]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PinkButton"
+script = ExtResource("6_xuj3y")
+
+[node name="Content" type="CenterContainer" parent="Safe/Column/Dock/Shop" unique_id=413147958]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -11.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Safe/Column/Dock/Shop/Content" unique_id=175536528]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Picture" type="TextureRect" parent="Safe/Column/Dock/Shop/Content/Row" unique_id=456200036]
+self_modulate = Color(0.105882354, 0.0627451, 0.21176471, 1)
+custom_minimum_size = Vector2(29, 29)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_5tjko")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Label" parent="Safe/Column/Dock/Shop/Content/Row" unique_id=1055720810]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+text = "Shop"
+
+[node name="Alert" parent="Safe/Column/Dock/Shop" unique_id=2119906897 instance=ExtResource("8_vixch")]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 10.0
+offset_bottom = 18.0
+
+[node name="Sound" type="Button" parent="Safe/Column/Dock" unique_id=288619698]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 68)
+layout_mode = 2
+icon = ExtResource("9_haxvf")
+icon_alignment = 1

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="1_2uyoq"]
+[ext_resource type="Material" path="res://art/world/glow_material.tres" id="2_ps7q0"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="3_c7nbe"]
+[ext_resource type="SpriteFrames" path="res://art/lanterns/paper.tres" id="4_enurw"]
+
+[node name="Lantern" type="Node2D" unique_id=1236336719]
+script = ExtResource("1_2uyoq")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=97735569]
+self_modulate = Color(1, 0.6156863, 0.41960785, 0.333)
+z_index = -1
+material = ExtResource("2_ps7q0")
+scale = Vector2(0.90625, 0.90625)
+texture = ExtResource("3_c7nbe")
+
+[node name="Look" type="AnimatedSprite2D" parent="." unique_id=689535632]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("4_enurw")
+animation = &"coral"
+offset = Vector2(0, 5)

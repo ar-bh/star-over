@@ -1,0 +1,22 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/world/moon_0.png" id="1_vnufe"]
+[ext_resource type="Texture2D" path="res://art/world/moon_1.png" id="2_gtl7v"]
+[ext_resource type="Texture2D" path="res://art/world/moon_2.png" id="3_6tsqu"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vnufe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gtl7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6tsqu")
+}],
+"loop": 1,
+"name": &"moon",
+"speed": 7.0
+}]

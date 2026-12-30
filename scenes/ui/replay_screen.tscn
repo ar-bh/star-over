@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://art/ui/theme.tres" id="1_a0fqb"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="2_qe1lk"]
+[ext_resource type="FontFile" path="res://fonts/caveat_brush.ttf" id="3_ukaua"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p2qvc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.105882354, 0.0627451, 0.21176471, 0.66)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c8idl"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.9647059, 0.8117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq1ye"]
+content_margin_left = 14.0
+content_margin_top = 3.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.30980393, 0.4745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pf3ju"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_wx8sn"]
+line_spacing = -12.0
+font = ExtResource("3_ukaua")
+font_size = 66
+font_color = Color(1, 0.8745098, 0.43137255, 1)
+outline_size = 21
+outline_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_size = 21
+shadow_color = Color(0.105882354, 0.0627451, 0.21176471, 1)
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="Animation" id="Animation_ckbw2"]
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Safe/Column/Title:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.35),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(1.12, 1.12), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_70uds"]
+_data = {
+&"pop": SubResource("Animation_ckbw2")
+}
+
+[node name="ReplayScreen" type="Control" unique_id=1633839185]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_a0fqb")
+
+[node name="Safe" type="Control" parent="." unique_id=451994609]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_qe1lk")
+
+[node name="Column" type="Control" parent="Safe" unique_id=1458618215]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = 200.0
+mouse_filter = 2
+
+[node name="Bar" type="ProgressBar" parent="Safe/Column" unique_id=1680293579]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 21.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_p2qvc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c8idl")
+max_value = 1.0
+step = 0.001
+value = 0.4
+show_percentage = false
+
+[node name="Tag" type="PanelContainer" parent="Safe/Column" unique_id=1172831037]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 32.0
+offset_right = 16.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_type_variation = &"Ribbon"
+theme_override_styles/panel = SubResource("StyleBoxFlat_pq1ye")
+
+[node name="Row" type="HBoxContainer" parent="Safe/Column/Tag" unique_id=1662033207]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Dot" type="Panel" parent="Safe/Column/Tag/Row" unique_id=284316185]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pf3ju")
+
+[node name="Text" type="Label" parent="Safe/Column/Tag/Row" unique_id=1601219585]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Replay"
+
+[node name="Title" type="Label" parent="Safe/Column" unique_id=1760025693]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 0.83
+anchor_right = 1.0
+anchor_bottom = 0.83
+offset_top = -150.0
+rotation = -0.06981317
+pivot_offset = Vector2(200, 75)
+text = "Squeezed
+through!"
+label_settings = SubResource("LabelSettings_wx8sn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skip" type="Button" parent="Safe/Column" unique_id=1409081494]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -76.0
+offset_right = -16.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 22
+text = "Skip"
+
+[node name="Pop" type="AnimationPlayer" parent="." unique_id=1025574534]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_70uds")

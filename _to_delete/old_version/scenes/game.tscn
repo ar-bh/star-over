@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_5newe"]
+[ext_resource type="PackedScene" path="res://scenes/world/background.tscn" id="2_37s47"]
+[ext_resource type="PackedScene" path="res://scenes/world/constellation.tscn" id="3_bt5mj"]
+[ext_resource type="PackedScene" path="res://scenes/world/best_line.tscn" id="4_e1j6l"]
+[ext_resource type="PackedScene" path="res://scenes/world/walls.tscn" id="5_pl11u"]
+[ext_resource type="Script" path="res://scripts/tower.gd" id="6_bhx41"]
+[ext_resource type="PackedScene" path="res://scenes/world/lantern.tscn" id="7_qnb83"]
+[ext_resource type="PackedScene" path="res://scenes/world/gold_lantern.tscn" id="8_sww3w"]
+[ext_resource type="PackedScene" path="res://scenes/world/blot.tscn" id="9_suyxu"]
+[ext_resource type="PackedScene" path="res://scenes/world/thorns.tscn" id="10_sgl2t"]
+[ext_resource type="PackedScene" path="res://scenes/world/ink_patch.tscn" id="11_qouja"]
+[ext_resource type="PackedScene" path="res://scenes/world/ground.tscn" id="12_wljb1"]
+[ext_resource type="Script" path="res://scripts/replay.gd" id="13_v2yb1"]
+[ext_resource type="Script" path="res://scripts/trail.gd" id="14_js0lu"]
+[ext_resource type="Shader" path="res://art/tint.gdshader" id="15_gxtfn"]
+[ext_resource type="Script" path="res://scripts/ghosts.gd" id="16_twgab"]
+[ext_resource type="SpriteFrames" path="res://art/star/star.tres" id="17_02fa5"]
+[ext_resource type="Script" path="res://scripts/effects.gd" id="18_nepv3"]
+[ext_resource type="PackedScene" path="res://scenes/world/star.tscn" id="19_7025r"]
+[ext_resource type="PackedScene" path="res://scenes/world/dark.tscn" id="20_m4url"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="21_8ool0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pr1ej"]
+shader = ExtResource("15_gxtfn")
+shader_parameter/tint = Color(1, 0.6156863, 0.41960785, 1)
+shader_parameter/amount = 1.0
+
+[sub_resource type="Gradient" id="Gradient_05nbr"]
+offsets = PackedFloat32Array(0.3, 0.75)
+colors = PackedColorArray(0.02745098, 0.011764706, 0.101960786, 0, 0.02745098, 0.011764706, 0.101960786, 0.6)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0sl42"]
+gradient = SubResource("Gradient_05nbr")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Game" type="Node2D" unique_id=1174975726 groups=["game"]]
+script = ExtResource("1_5newe")
+
+[node name="Background" parent="." unique_id=1244137906 instance=ExtResource("2_37s47")]
+z_index = -5
+
+[node name="Constellation" parent="." unique_id=18628329 instance=ExtResource("3_bt5mj")]
+z_index = -4
+position = Vector2(0, -1626)
+
+[node name="BestLine" parent="." unique_id=1891126140 instance=ExtResource("4_e1j6l")]
+visible = false
+z_index = -4
+
+[node name="Walls" parent="." unique_id=1330967713 instance=ExtResource("5_pl11u")]
+z_index = -3
+position = Vector2(0, -1200)
+
+[node name="Tower" type="Node2D" parent="." unique_id=1140510383]
+script = ExtResource("6_bhx41")
+lantern_scene = ExtResource("7_qnb83")
+gold_lantern_scene = ExtResource("8_sww3w")
+blot_scene = ExtResource("9_suyxu")
+thorns_scene = ExtResource("10_sgl2t")
+ink_patch_scene = ExtResource("11_qouja")
+
+[node name="InkPatches" type="Node2D" parent="Tower" unique_id=640299288]
+
+[node name="Lanterns" type="Node2D" parent="Tower" unique_id=1971664070]
+
+[node name="Thorns" type="Node2D" parent="Tower" unique_id=901986717]
+
+[node name="Blots" type="Node2D" parent="Tower" unique_id=1192675809]
+
+[node name="Ground" parent="." unique_id=2076118712 instance=ExtResource("12_wljb1")]
+z_index = -2
+
+[node name="Replay" type="Node2D" parent="." unique_id=228808123]
+script = ExtResource("13_v2yb1")
+lantern_scene = ExtResource("7_qnb83")
+gold_lantern_scene = ExtResource("8_sww3w")
+blot_scene = ExtResource("9_suyxu")
+
+[node name="Trail" type="Node2D" parent="." unique_id=122217597]
+script = ExtResource("14_js0lu")
+
+[node name="Ghosts" type="Node2D" parent="." unique_id=89052381]
+material = SubResource("ShaderMaterial_pr1ej")
+script = ExtResource("16_twgab")
+frames = ExtResource("17_02fa5")
+
+[node name="Effects" type="Node2D" parent="." unique_id=131811701]
+script = ExtResource("18_nepv3")
+
+[node name="Star" parent="." unique_id=1561010932 instance=ExtResource("19_7025r")]
+
+[node name="Dark" parent="." unique_id=1631217708 instance=ExtResource("20_m4url")]
+position = Vector2(0, 190)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=850242075]
+position = Vector2(200, -110)
+
+[node name="Vignette" type="CanvasLayer" parent="." unique_id=1725889316]
+
+[node name="Shade" type="TextureRect" parent="Vignette" unique_id=1725747518]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_0sl42")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="UI" parent="." unique_id=2120835022 instance=ExtResource("21_8ool0")]

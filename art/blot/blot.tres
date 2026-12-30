@@ -1,0 +1,36 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/blot/blot_0.png" id="1_skruy"]
+[ext_resource type="Texture2D" path="res://art/blot/blot_1.png" id="2_mucdp"]
+[ext_resource type="Texture2D" path="res://art/blot/blot_2.png" id="3_dc7pc"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_skruy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mucdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dc7pc")
+}],
+"loop": 1,
+"name": &"calm",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_skruy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mucdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dc7pc")
+}],
+"loop": 1,
+"name": &"mad",
+"speed": 12.0
+}]

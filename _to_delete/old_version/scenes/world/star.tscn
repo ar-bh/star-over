@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/star.gd" id="1_1sie8"]
+[ext_resource type="Material" path="res://art/world/glow_material.tres" id="2_1nynt"]
+[ext_resource type="Texture2D" path="res://art/world/glow.tres" id="3_odhnc"]
+[ext_resource type="PackedScene" path="res://scenes/world/star_look.tscn" id="4_7qmut"]
+
+[node name="Star" type="Node2D" unique_id=1561010932]
+position = Vector2(200, -26)
+script = ExtResource("1_1sie8")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=832355365]
+self_modulate = Color(1, 0.8117647, 0.43137255, 0.4)
+z_index = -1
+material = ExtResource("2_1nynt")
+scale = Vector2(2.34375, 2.34375)
+texture = ExtResource("3_odhnc")
+
+[node name="Aura" type="Sprite2D" parent="." unique_id=1747991272]
+self_modulate = Color(1, 0.9411765, 0.6901961, 0.14)
+z_index = -1
+material = ExtResource("2_1nynt")
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("3_odhnc")
+
+[node name="Look" parent="." unique_id=779520876 instance=ExtResource("4_7qmut")]
